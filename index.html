@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clinical AI — Medical Explainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f7f9;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0f766e; /* teal */
+      --accent-2:#0369a1; /* deep blue */
+      --danger:#b91c1c;
+      --glass: rgba(15,118,110,0.06);
+    }
+    html,body{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a}
+    .page{min-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
+    .shell{width:100%;max-width:1100px}
+    header.appbar{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .brand{font-family:Merriweather,serif;font-weight:700;color:var(--accent-2);font-size:1.15rem}
+    .tag{font-size:0.85rem;color:var(--muted)}
+
+    .card{background:var(--card);border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.08);overflow:hidden;display:grid;grid-template-columns:1fr 360px}
+    .panel{padding:28px}
+    .left{padding:36px 32px}
+    .right{background:linear-gradient(180deg,var(--glass),transparent);border-left:1px solid rgba(15,118,110,0.04);padding:28px}
+
+    h1{margin:0;font-family:Merriweather,serif;font-size:1.35rem;color:#07203a}
+    .subtitle{color:var(--muted);margin-top:6px;font-size:0.95rem}
+
+    label{display:block;margin-top:18px;margin-bottom:8px;font-weight:600;color:#0f172a}
+    select,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #e6eef2;background:#fbfdff;font-size:0.95rem}
+    textarea{min-height:140px;resize:vertical}
+
+    .controls{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .btn{background:var(--accent);color:white;padding:10px 16px;border-radius:10px;border:none;font-weight:600;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--accent-2);border:1px solid rgba(3,105,161,0.08)}
+    .btn:disabled{opacity:0.6;cursor:default}
+
+    .response{margin-top:18px;padding:14px;border-radius:8px;background:#f8fafb;border:1px solid #e6eef2;white-space:pre-wrap;color:#06202a}
+
+    .meta{font-size:0.85rem;color:var(--muted);margin-top:12px}
+
+    .right h3{margin-top:0;margin-bottom:8px;font-size:1rem}
+    .example{background:rgba(3,105,161,0.04);padding:10px;border-radius:8px;margin-bottom:12px;color:#063b57;font-size:0.95rem}
+    .disclaimer{margin-top:10px;font-size:0.82rem;color:var(--danger);background:#fff6f6;padding:10px;border-radius:8px}
+
+    footer{margin-top:14px;font-size:0.85rem;color:var(--muted);text-align:center}
+
+    @media (max-width:900px){.card{grid-template-columns:1fr}.right{order:2}.left{order:1}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <header class="appbar">
+        <div class="logo">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <rect x="1" y="1" width="22" height="22" rx="6" fill="#e6f6f4"/>
+            <path d="M12 7v10M7 12h10" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="brand">Clinical AI</div>
+            <div class="tag">Educational medical explainer</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="card" role="main">
+        <section class="left panel">
+          <h1>Ask the clinical explainer</h1>
+          <div class="subtitle">Get concise, evidence-minded explanations tailored to clinicians or patients.
+            <br /><a href="https://chatgpt.com/g/g-6936ff347a9c8191a1c755262bc452e4-mededu-assistant-doctor-patient-modes" target="_blank" style="color: var(--accent-2); font-weight: 600; text-decoration: none; margin-top: 8px; display: inline-block;">Click here to use custom GPT →</a>
+          </div>
+
+          <label for="role">Audience</label>
+          <select id="role">
+            <option value="patient">Patient / Family</option>
+            <option value="doctor">Clinician (Doctor / NP / PA)</option>
+          </select>
+
+          <label for="question">Question</label>
+          <textarea id="question" placeholder="E.g., 'What could cause chest pain in a 45-year-old with diabetes?' or 'What does an MRI of the knee show?'"></textarea>
+
+          <div class="controls">
+            <button id="askBtn" class="btn">Ask AI</button>
+            <button id="clearBtn" class="btn secondary">Clear</button>
+            <div class="meta">Response appears below. For clinical use, always verify with guidelines.</div>
+          </div>
+
+          <div id="response" class="response" style="display:none;"></div>
+        </section>
+
+        <aside class="right panel">
+          <h3>Tips & examples</h3>
+          <div class="example"><strong>Clinician:</strong> "Differential diagnosis for acute dyspnea in COPD patient"</div>
+          <div class="example"><strong>Patient:</strong> "What should I expect after a knee MRI?"</div>
+
+          <h3>Notes</h3>
+          <p class="meta">This demo uses an AI model to produce educational content. It does not replace clinical judgment.</p>
+
+          <div class="disclaimer">Not for diagnosis or treatment. For urgent concerns contact emergency services.</div>
+        </aside>
+      </main>
+
+      <footer>© Clinical AI • For educational/demo use only</footer>
+    </div>
+  </div>
+
+  <script>
+    const askBtn = document.getElementById("askBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const roleSelect = document.getElementById("role");
+    const questionInput = document.getElementById("question");
+    const responseDiv = document.getElementById("response");
+
+    clearBtn.addEventListener('click', () => {
+      questionInput.value = '';
+      responseDiv.style.display = 'none';
+      responseDiv.textContent = '';
+    });
+
+    askBtn.addEventListener("click", async () => {
+      const role = roleSelect.value;
+      const question = questionInput.value.trim();
+
+      if (!question) {
+        alert("Please enter a question.");
+        return;
+      }
+
+      askBtn.disabled = true;
+      askBtn.textContent = "Thinking...";
+      responseDiv.style.display = "block";
+      responseDiv.textContent = "Contacting AI model...";
+
+      try {
+        const res = await fetch("http://localhost:3000/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role, question }),
+        });
+
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || "Server error");
+        }
+
+        const data = await res.json();
+        responseDiv.textContent = data.answer || "(No answer returned.)";
+      } catch (err) {
+        console.error(err);
+        responseDiv.textContent = "Something went wrong. Please check the server logs and try again.";
+      } finally {
+        askBtn.disabled = false;
+        askBtn.textContent = "Ask AI";
+      }
+    });
+  </script>
+</body>
+</html>
